@@ -9,15 +9,13 @@ builder.Services.AddEndpointsApiExplorer();
 
 var connectionString = builder.Configuration.GetConnectionString("Default");
 
-// NOT: DbContext burada Singleton olarak kaydedilmiştir.
-// Tek kullanıcılı testlerde sorun görülmeyebilir, ancak eşzamanlı istekler altında
-// EF Core DbContext thread-safe olmadığı için hatalara yol açabilir.
+// DbContext istek başına Scoped olmalıdır; Singleton thread-safe değildir.
 builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseSqlite(connectionString), ServiceLifetime.Singleton);
+    options.UseSqlite(connectionString));
 
 builder.Services.AddScoped<IPricingService, PricingService>();
 
-var notificationBaseUrl = builder.Configuration["NotificationService:BaseUrl"] ?? "http://localhost:5050";
+var notificationBaseUrl = builder.Configuration["NotificationService:BaseUrl"] ?? "http://localhost:5049";
 builder.Services.AddHttpClient<INotificationClient, NotificationClient>(client =>
 {
     client.BaseAddress = new Uri(notificationBaseUrl);

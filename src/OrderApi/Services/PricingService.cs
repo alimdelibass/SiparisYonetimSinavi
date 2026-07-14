@@ -13,8 +13,8 @@ public class PricingService : IPricingService
     {
         decimal subtotal = dto.Quantity * dto.UnitPrice;
 
-        // İndirim tutarı hesaplanıyor.
-        decimal discountAmount = dto.DiscountRate * 100;
+        // İndirim oranı (0-1) üzerinden indirim tutarı hesaplanır.
+        decimal discountAmount = subtotal * dto.DiscountRate;
 
         decimal total = subtotal - discountAmount;
         return total;

@@ -30,11 +30,19 @@ public class NotificationClient : INotificationClient
                 order.TotalPrice
             };
 
-            await _httpClient.PostAsJsonAsync("/api/notify", payload);
+            var response = await _httpClient.PostAsJsonAsync("/api/notify", payload);
+            if (!response.IsSuccessStatusCode)
+            {
+                _logger.LogWarning(
+                    "Bildirim servisi başarısız döndü. StatusCode={StatusCode}, OrderNumber={OrderNumber}",
+                    response.StatusCode,
+                    order.OrderNumber);
+            }
         }
-        catch (Exception)
+        catch (Exception ex)
         {
-            // Bildirim gönderilemezse sipariş akışını etkilememesi için hata yutuluyor.
+            // Sipariş akışını bozmamak için yutulur; kök neden logsuz kalmasın diye kaydedilir.
+            _logger.LogError(ex, "Bildirim gönderilemedi. OrderNumber={OrderNumber}", order.OrderNumber);
         }
     }
 }

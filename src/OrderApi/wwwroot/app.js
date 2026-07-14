@@ -24,8 +24,8 @@ async function loadOrders() {
 }
 
 async function createOrder(order) {
-  const response = await fetch('/api/order', {
-    method: 'GET',
+  const response = await fetch('/api/orders', {
+    method: 'POST',
     headers: {
       'Content-Type': 'application/json'
     },
@@ -43,11 +43,11 @@ form.addEventListener('submit', async (event) => {
   event.preventDefault();
 
   const order = {
-    customer_name: document.getElementById('customerName').value,
-    product_name: document.getElementById('productName').value,
+    customerName: document.getElementById('customerName').value,
+    productName: document.getElementById('productName').value,
     quantity: Number(document.getElementById('quantity').value),
-    unit_price: Number(document.getElementById('unitPrice').value),
-    discount_rate: Number(document.getElementById('discountRate').value)
+    unitPrice: Number(document.getElementById('unitPrice').value),
+    discountRate: Number(document.getElementById('discountRate').value)
   };
 
   try {
